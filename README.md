@@ -1,16 +1,18 @@
-# JS Collab Game: Ucieczka z serwerowni
+# JS Collab Game: Ucieczka z serwerowni (WERSJA PRZEGLĄDARKOWA NA OCENĘ)
+## Autor przerobionej wersji: Bartosz Ossowicz 5Tp
 
-- Pracujecie w zespole dwu- albo trzyosobowym. 
+- Pracujecie w zespole dwu- albo trzyosobowym. (PRZERÓBKA JEDNOOSOBOWA)
 - Budujecie jedną tekstową grę. 
 - Każda osoba pisze część programu na własnym branchu, a potem łączycie pracę w jednym repozytorium. 
 - Gracz wydaje polecenia w konsoli dewelopera.
+- Przerobić cały kod do TypeScript, żeby gra się wyświetliła w przeglądace
 
 ## 1. Wasza misja
 
 Jest piątek, 16:59. W szkolnej serwerowni zgasło światło, elektroniczne drzwi zablokowały się, a administrator napisał tylko: „u mnie działa”. Musicie znaleźć kartę dostępu, wziąć bezpiecznik, przywrócić zasilanie i otworzyć wyjście. Macie 10 jednostek energii awaryjnej.
 
 - Pomieszczenia tworzą korytarz. 
-- `idz("prawo")` zwiększa numer pokoju o 1, a `idz("lewo")` zmniejsza o 1. 
+- `idz("prawo")` zwiększa numer pokoju o 1, a `idz("lewo")` zmniejsza o 1. (W przeglądarce użycie przycisków)
 - Nie ma teleportacji.
 
 | Numer | Pomieszczenie | Co można zrobić |
