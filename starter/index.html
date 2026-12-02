@@ -5,10 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ucieczka z serwerowni</title>
   <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <h1>Ucieczka z serwerowni</h1>
-  <p>Otwórz konsolę dewelopera (F12 → Console) i wpisz <code>pomoc()</code>.</p>
-  <p>Kod edytuj w app.js. Po zapisaniu odśwież stronę.</p>
+  <table id="mapa">
+    <tr>
+      <th id="pokoj-1">Wejście</th>
+      <th id="pokoj-2">Ochrona</th>
+      <th id="pokoj-3">Magazyn</th>
+      <th id="pokoj-4">Korytarz</th>
+    </tr>
+  </table>
+
+  <div class="sterowanie">
+    <div>
+      <button onclick="idz('lewo')">←</button>
+      <button onclick="idz('prawo')">→</button>
+    </div>
+    <input type="text" name="akcja" id="akcja">
+    <button id="potwierdzAkcja" onclick="potwierdzAkcje">Potwierdź</button>
+    <p id="tekst"></p>
+  </div>
 </body>
 </html>

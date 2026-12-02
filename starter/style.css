@@ -1,0 +1,115 @@
+@keyframes tlo {
+    0% {background-color: #181818;}
+    50% {background-color: #272727;}
+    100% {background-color: #181818;}
+}
+
+@keyframes tlo-mapa {
+    0% {background-color: #111111;}
+    50% {background-color: #161616;}
+    100% {background-color: #111111;}
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    animation-name: tlo;
+    animation-duration: 20s;
+    animation-iteration-count: infinite;
+    color: white;
+    font-family:'Times New Roman', Times, serif
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 300%;
+}
+
+h2 {
+    color: #858585;
+    text-align: center;
+}
+
+.gra {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.mapa-sekcja,
+.panel,
+.dziennik {
+    
+    padding: 25px;
+    border: 1px solid #39465c;
+}
+
+#mapa {
+    border-spacing: 8px;
+    margin: 20px auto;
+}
+
+#mapa th {
+    width: 110px;
+    height: 75px;
+    background-color: rgba(255,255,255,0.2);
+    font-size: 14px;
+}
+
+#mapa .puste {
+    background: transparent;
+}
+
+#mapa .aktywny {
+    background: #666666;
+    outline: 3px solid #3600fa;
+}
+
+#mapa .ciemny {
+    animation-name: tlo-mapa;
+    animation-duration: 0.1s;
+    animation-iteration-count: infinite;;
+    color: #858b96;
+}
+
+#mapa .odblokowany {
+    color: white;
+}
+
+.sterowanie {
+    text-align: center;
+    margin-top: 20px;
+}
+
+button {
+    background: #1d2225;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 5px 0;
+}
+
+button:hover {
+    background: #404041;
+    transition-duration: 0.5s;
+}
+
+#potwierdzAkcja {
+    width: 100px;
+}
+
+#akcja {
+    height: 30px;
+    background-color: #10141c;
+    border: none;
+    color: white;
+}
