@@ -4,28 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ucieczka z serwerowni</title>
-  <script src="app.js" defer></script>
+  <script type="module" src="apprefaktoryzacja.js" defer></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <h1>Ucieczka z serwerowni</h1>
   <table id="mapa">
     <tr>
-      <th id="pokoj-1">Wejście</th>
-      <th id="pokoj-2">Ochrona</th>
-      <th id="pokoj-3">Magazyn</th>
+      <th id="pokoj-1">Recepcja</th>
+      <th id="pokoj-2">Magazyn</th>
+      <th id="pokoj-3">Serwerownia</th>
       <th id="pokoj-4">Korytarz</th>
     </tr>
   </table>
 
   <div class="sterowanie">
     <div>
-      <button onclick="idz('lewo')">←</button>
-      <button onclick="idz('prawo')">→</button>
+      <button id="lewo">←</button>
+      <button id="prawo">→</button>
     </div>
     <input type="text" name="akcja" id="akcja">
-    <button id="potwierdzAkcja" onclick="potwierdzAkcje">Potwierdź</button>
-    <p id="tekst"></p>
+    <button id="potwierdzAkcja">Potwierdź</button>
+    <p id="tekstAkcja"></p>
+    <p id="tekstMapa"></p>
+    <p id="tekstRzecz"></p>
+    <p id="energia"></p>
   </div>
 </body>
 </html>
