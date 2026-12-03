@@ -1,169 +1,183 @@
 // inicjowanie obiektów i zmiennych
-const funkcje = {
-    startGry,
-    zbierz,
-    status,
-    pomoc,
-    przywrocZasilanie,
-    Otworzdrzwi
+const functions = {
+    start,
+    collect,
+    help,
+    fixLight,
+    openDoors
 };
-const maksEnergia = 20;
-let gracze;
-const pokoj = [
-    { nazwa: "Recepcja", opis: "Rozgladasz sie po lekko zakurzonym pomieszczeniu, nie jest ono brudne ale widać że ktoś dawno nie odkurzał", rzeczy: "karta" },
-    { nazwa: "Magazyn", opis: "Rozglądasz sie po magazynie, Widzisz dużo półek, regałów i lużno porozrzucanych rzeczy, oraz kable rj-45", rzeczy: "bezpiecznik" },
-    { nazwa: "Serwerownia", opis: "Rozglądasz sie po serwerownii, Skąd szkoła miała tyle pieniędzy na tyle serwerów, są tu rzędy serwerów a na końcu pomieszczenia skrzynka zasilająca" },
-    { nazwa: "Wyjście", opis: "Wyjście z serwerownii, Duze stalowe drzwi zamykane na kartę, nic ich siłą nie ruszy" }
+const maxEnergy = 20;
+let player;
+const room = [
+    { name: "Reception", description: "You are looking around in the reception. It is not that tidy, but it is noticeable, that no one had cleaned this in a long while.", things: "card" },
+    { name: "Warehouse", description: "You are in the warehouse. There are lots of boxes, cables, and other things you were not supposed to see.", things: "fuse" },
+    { name: "Server Room", description: "This is Server Room. You are wondering where did your school got this much money from to fund really big server." },
+    { name: "Exit", description: "You are in front of the exit door. It is locked shut, there is no way to open it by force." }
 ];
-function tekstHTML(id, tekst) {
-    document.getElementById(id).textContent = tekst;
+function tekstHTML(id, text) {
+    document.getElementById(id).textContent = text;
 }
-function startGry() {
-    gracze = { pokojID: 0, energia: maksEnergia, rzeczy: [], swiatlo: false, status: "trwa" };
-    alert("Gra rozpoczęta. Spróbuj wyjść z serwerownii. Powodzenia!");
-    rozejrzyj();
-    rozejrzyjRzeczy();
+function start() {
+    player = { roomID: 0, energy: maxEnergy, things: [], power: false, status: "ongoing" };
+    alert("Let the game begin! Your goal is to exit the Server Room. Good Luck! ^^");
+    look();
+    lookThings();
 }
-function status() {
-    let tekst = "";
-}
-function rozejrzyj() {
-    tekstHTML('tekstMapa', 'Jesteś w pomieszczeniu: ' + pokoj[gracze.pokojID].nazwa + ' | ' + pokoj[gracze.pokojID].opis);
-    tekstHTML('energia', "Zostało ci " + gracze.energia + "/20 energii");
-    if (gracze.energia == 0) {
-        alert("KONIEC GRY! Nie udało ci się uciec, utknąłeś tutaj do czasu kiedy kolejna ofiara tu trafi...");
-        gracze.status = "przegrana";
-        alert("Aby rozpocząć jeszcze raz, wpisz startGry");
+function look() {
+    tekstHTML('tekstMapa', 'You are in: ' + room[player.roomID].name + ' | ' + room[player.roomID].description);
+    tekstHTML('energia', "You have got " + player.energy + "/20 energy left");
+    if (player.energy == 0) {
+        alert("YOU LOST! You are stuck here until another person falls for the same trap..");
+        player.status = "lost";
+        alert("If you want to start again, type start.");
+    }
+    for (let p = 1; p <= 4; p++) {
+        const value = document.getElementById("pokoj-" + p);
+        value.classList.remove("active");
+        if (p - 1 == player.roomID) {
+            value.classList.add("active");
+        }
     }
 }
-function pomoc() {
+function help() {
     let tekst = "";
-    tekst += 'Dostepne komendy: start, pomoc, status, zbierz, przywrocZasilanie, Otworzdrzwi';
-    tekst += '\nSą cztery pokoje. Każde przemieszczenie się do innego pokoju kosztuje jedną energię';
-    tekst += '\nŻeby wyjść z serwerowni musisz odzyskać zasilanie oraz posiadać kartę';
-    tekst += '\nKażde próby zabrania karty z recepcji kosztują jedną energię. Nie można zabrać bezpiecznika z recepcji. Naprawa zasilania bez przedmiotu nie działa.';
+    tekst += 'Available commands: start, help, collect, fixLight, openDoors';
+    tekst += '\nThere are four rooms. Every movement to the next room costs one energy.';
+    tekst += '\n In order to exit the server room, you need to restore the power and acquire the card';
+    tekst += '\nEvery attempt of taking items costs one energy. Fixing the power outage without a specific item is not possible.';
     alert(tekst);
 }
-document.getElementById("lewo").addEventListener("click", (event) => {
+document.getElementById("left").addEventListener("click", (event) => {
     event.preventDefault();
-    if (gracze.status == "trwa") {
-        let sprawdz = gracze.pokojID - 1;
-        if (sprawdz < 0) {
-            tekstHTML('tekstAkcja', 'Napotkałeś na ścianę. Nie zdjęto energii.');
+    if (player.status == "ongoing") {
+        let check = player.roomID - 1;
+        if (check < 0) {
+            tekstHTML('tekstAkcja', 'You have met a wall. The energy is not taken away.');
         }
         else {
-            gracze.pokojID--;
-            gracze.energia--;
+            tekstHTML('tekstAkcja', "");
+            player.roomID--;
+            player.energy--;
         }
-        rozejrzyj();
-        rozejrzyjRzeczy();
+        look();
+        lookThings();
     }
     else {
-        alert("Nie możesz wykonać już działań, ponieważ gra się dla ciebie skończyła. Wpisz startGry, aby rozpocząć ponownie,");
+        alert("You cannot execute commands, because the game is finished. Type start to play it again.");
     }
 });
-document.getElementById("prawo").addEventListener("click", (event) => {
+document.getElementById("right").addEventListener("click", (event) => {
     event.preventDefault();
-    if (gracze.status == "trwa") {
-        let sprawdz = gracze.pokojID + 1;
-        if (sprawdz > 3) {
-            tekstHTML('tekstAkcja', 'Napotkałeś na ścianę. Nie zdjęto energii.');
+    if (player.status == "ongoing") {
+        let check = player.roomID + 1;
+        if (check > 3) {
+            tekstHTML('tekstAkcja', 'You have met a wall. The energy is not taken away.');
         }
         else {
-            gracze.pokojID++;
-            gracze.energia--;
+            tekstHTML('tekstAkcja', "");
+            player.roomID++;
+            player.energy--;
         }
-        rozejrzyj();
-        rozejrzyjRzeczy();
+        look();
+        lookThings();
     }
     else {
-        alert("Nie możesz wykonać już działań, ponieważ gra się dla ciebie skończyła. Wpisz startGry, aby rozpocząć ponownie,");
+        alert("You cannot execute commands, because the game is finished. Type start to play it again.");
     }
 });
 document.getElementById("potwierdzAkcja").addEventListener("click", (event) => {
     event.preventDefault();
-    if (gracze.status == "trwa") {
-        const poleWartosc = document.getElementById("akcja");
-        const komenda = poleWartosc.value.trim();
-        if (komenda == '') {
-            alert("Nie można wykonać tej komendy. Powód: Pusta wartość");
+    const inputValue = document.getElementById("akcja");
+    const command = inputValue.value.trim();
+    if (player.status == "ongoing") {
+        if (command == '') {
+            alert("Unable to execute the command. Reason: Null Value");
         }
-        else if (funkcje[komenda]) {
-            funkcje[komenda]();
+        else if (functions[command]) {
+            functions[command]();
         }
         else {
-            alert("Nie można wykonać tej komendy. Powód: Ta komenda nie istnieje.");
+            alert("Unable to execute the command. Reason: the command doesn't exist.");
         }
-        document.getElementById("akcja").textContent = '';
+        inputValue.value = '';
+    }
+    else if (command == "start") {
+        functions[command]();
     }
     else {
-        alert("Nie możesz wykonać już działań, ponieważ gra się dla ciebie skończyła. Wpisz startGry, aby rozpocząć ponownie,");
+        alert("You cannot execute commands, because the game is finished. Type start to play it again.");
     }
 });
-function rozejrzyjRzeczy() {
-    const przedmiot = pokoj[gracze.pokojID].rzeczy;
-    if (gracze.pokojID === 0 || gracze.pokojID === 1) {
-        if (przedmiot !== undefined) {
-            if (!gracze.rzeczy.includes(przedmiot)) {
-                tekstHTML("tekstRzecz", "W tym pokoju leży " + przedmiot + ". Zabierz go za pomocą komendy zbierz.");
+function lookThings() {
+    const item = room[player.roomID].things;
+    if (player.roomID === 0 || player.roomID === 1) {
+        if (item !== undefined) {
+            if (!player.things.includes(item)) {
+                tekstHTML("tekstRzecz", "There is " + item + " laying in this room. Collect it.");
+            }
+            else {
+                tekstHTML("tekstRzecz", '');
             }
         }
     }
-    else if (gracze.pokojID === 2) {
-        if (!gracze.rzeczy.includes("bezpiecznik")) {
-            tekstHTML("tekstRzecz", "Widzisz przełącznik światła, lecz czegoś brakuje. Wpisz przywrocZasilanie, aby się dowiedzieć jakiego przedmiotu brakuje.");
+    else if (player.roomID === 2) {
+        if (!player.things.includes("fuse")) {
+            tekstHTML("tekstRzecz", "You see the light switch, but it's not working. Something's missing. Find the object to restore the issue.");
         }
         else {
-            tekstHTML("tekstRzecz", "Masz rzecz do przywrócenia zasilania. Aby to wykonać, wpisz jeszcze raz przywrocZasilanie.");
+            tekstHTML("tekstRzecz", "You have the object to fix the outage.");
         }
     }
-    else if (gracze.pokojID === 3) {
-        if (gracze.swiatlo == false)
-            tekstHTML("tekstRzecz", "Jest tak ciemno, że tylko widzisz cieńką linię światła pomiędzy drzwiami. Najpierw znajdź sposób, żeby przywrócić zasilanie.");
-        else if (gracze.swiatlo == true && !gracze.rzeczy.includes("karta"))
-            tekstHTML("tekstRzecz", "Te drzwi są zamknięte kartą identyfikacyjną, ty tego nie posiadasz. Znajdź kartę.");
-        else if (gracze.swiatlo == true && gracze.rzeczy.includes("karta"))
-            tekstHTML("tekstRzecz", "Już wszystko gotowe! Wystarczy tylko wpisać Otworzdrzwi.");
+    else if (player.roomID === 3) {
+        if (player.power == false)
+            tekstHTML("tekstRzecz", "It's so dark, that all you see is one ray of light through door slots. Find a way to bring back the power.");
+        else if (player.power == true && !player.things.includes("card"))
+            tekstHTML("tekstRzecz", "The doors are locked. You need an ID Card");
+        else if (player.power == true && player.things.includes("card"))
+            tekstHTML("tekstRzecz", "Everything is ready! All you need to do now is open the doors.");
     }
 }
-function zbierz() {
-    const przedmiot = pokoj[gracze.pokojID].rzeczy;
-    if (gracze.pokojID === 0 || gracze.pokojID === 1) {
-        if (przedmiot !== undefined) {
-            if (!gracze.rzeczy.includes(przedmiot)) {
-                gracze.rzeczy.push(przedmiot);
-                tekstHTML("tekstRzecz", "Zebrano " + przedmiot);
+function collect() {
+    const item = room[player.roomID].things;
+    if (player.roomID === 0 || player.roomID === 1) {
+        if (item !== undefined) {
+            if (!player.things.includes(item)) {
+                player.things.push(item);
+                tekstHTML("tekstRzecz", "Collected " + item);
             }
         }
     }
     else {
-        tekstHTML("tekstRzecz", "Dlaczego marnujesz tak cenną dla ukończenia tej gry energię? Przestań.");
+        tekstHTML("tekstRzecz", "Why do you waste this important energy? Stop it.");
     }
-    gracze.energia--;
-    rozejrzyj();
+    player.energy--;
+    look();
 }
-function przywrocZasilanie() {
-    if (gracze.pokojID === 2) {
-        if (gracze.rzeczy.includes("bezpiecznik")) {
-            gracze.swiatlo = true;
-            tekstHTML("tekstAkcja", "Włączono zasilanie do drzwi wyjściowych!");
+function fixLight() {
+    if (player.roomID === 2) {
+        if (player.things.includes("fuse")) {
+            player.power = true;
+            tekstHTML("tekstAkcja", "The power has been restored!");
         }
         else {
-            tekstHTML("tekstAkcja", "Nie masz bezpiecznika. Poszukaj go dobrze.");
+            tekstHTML("tekstAkcja", "You don't have a fuse. Look for it");
         }
+        player.energy--;
     }
     else {
-        tekstHTML("tekstAkcja", "Nie masz nawet gdzie włożyć ten bezpiecznik.");
+        tekstHTML("tekstAkcja", "You're not in the right room.");
     }
-    gracze.energia--;
-    rozejrzyj();
+    if (player.power == true) {
+        tekstHTML("tekstAkcja", "Power has been already restored, unless you have a brand new light bulb.");
+    }
+    look();
 }
-function Otworzdrzwi() {
-    if (gracze.swiatlo == true && gracze.rzeczy.includes("karta")) {
-        alert("HURRA! Gratulację ukończenia tej jakże banalnej gry! Jeżeli chcesz spróbować jeszcze raz, wpisz startGry.");
-        gracze.status = "wygrana";
+function openDoors() {
+    if (player.power == true && player.things.includes("card") && player.roomID == 3) {
+        alert("HOORAY! Congratulations, you have escaped this floor. If you want to start again, put start.");
+        player.status = "won";
     }
 }
-startGry();
-pomoc();
+start();
+help();
 export {};
