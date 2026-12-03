@@ -5,7 +5,7 @@
 - Budujecie jedną tekstową grę. 
 - Każda osoba pisze część programu na własnym branchu, a potem łączycie pracę w jednym repozytorium. 
 - Gracz wydaje polecenia w konsoli dewelopera.
-- Przerobić cały kod do TypeScript, żeby gra się wyświetliła w przeglądace
+- Przerobić i zrefaktoryzować cały kod do TypeScript, żeby gra się wyświetliła w przeglądace
 
 ## 1. Wasza misja
 
