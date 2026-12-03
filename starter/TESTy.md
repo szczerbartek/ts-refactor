@@ -13,8 +13,9 @@ NR. NAZWA TESTU                         OCZEKIWANY WYNIK              WYNIK OTRZ
     obu wymagań.
 6   Da się wygrać, wykonując potrzebne  PRAWDA                        Da się wygrać wykonując potrzebne czynności,
     czynności w rozsądnej kolejności.
-7   Po dziesięciu poprawnych ruchach    PRAWDA                        Następuje porażka po wyczerpaniu energii, próba ruchu zakończona komunikatem o zakończonej grze.
+7   Po dwudziestu poprawnych ruchach    PRAWDA                        Następuje porażka po wyczerpaniu energii, próba ruchu zakończona komunikatem o zakończonej grze.
     bez wygranej następuje porażka.
-    Kolejny ruch nie zmienia już stanu.
+    Kolejny ruch i komendy nie zmieniają już stanu.
 8   start() przywraca energię, pozycję  PRAWDA                        Przywraca energię, pozycję i flagę.
     oraz wszystkie flagi
+
